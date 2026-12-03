@@ -1,0 +1,162 @@
+:root {
+  --blog-bg: #fcfbf9;
+  --blog-surface: #ffffff;
+  --blog-surface-2: #f6f4ef;
+  --blog-text: #1f1f1d;
+  --blog-text-secondary: #56564f;
+  --blog-text-muted: #8c8c82;
+  --blog-border: #ebe8e0;
+  --blog-accent: #3d5a80;
+  --blog-accent-hover: #2c4361;
+  --blog-accent-soft: #efede7;
+  --blog-accent-gradient: linear-gradient(135deg, #2d3035, #1d1f23);
+  --blog-accent-shadow: rgba(24, 26, 29, 0.16);
+  --blog-control-bg: #242629;
+  --blog-control-hover: #141618;
+  --blog-control-text: #ffffff;
+  --blog-control-soft: #efede7;
+  --blog-control-shadow: rgba(24, 26, 29, 0.16);
+  --blog-radius-sm: 8px;
+  --blog-radius-md: 12px;
+  --blog-radius-lg: 16px;
+  --blog-radius-pill: 999px;
+  --blog-shadow-sm: 0 2px 10px rgba(23, 32, 51, 0.05);
+  --blog-shadow-md: 0 10px 28px rgba(23, 32, 51, 0.08);
+  --blog-shadow-lg: 0 18px 40px rgba(23, 32, 51, 0.12);
+  --blog-focus-ring: #3d5a80;
+
+  /* Bridge Butterfly theme variables */
+  --global-bg: var(--blog-bg);
+  --card-bg: var(--blog-surface);
+  --font-color: var(--blog-text);
+  --btn-bg: var(--blog-control-bg);
+  --btn-hover-color: var(--blog-control-hover);
+  --default-bg-color: var(--blog-control-bg);
+  --text-bg-hover: var(--blog-control-soft);
+  --blockquote-bg: var(--blog-surface-2);
+  --blockquote-color: var(--blog-text-secondary);
+  --card-box-shadow: var(--blog-shadow-sm);
+  --card-hover-box-shadow: var(--blog-shadow-md);
+  --scrollbar-color: var(--blog-accent);
+  --search-bg: var(--blog-surface);
+  --hr-border: var(--blog-border);
+}
+
+[data-theme='dark'] {
+  --blog-bg: #15151a;
+  --blog-surface: #1d1d23;
+  --blog-surface-2: #23232b;
+  --blog-text: #e9e8e3;
+  --blog-text-secondary: #b3b2aa;
+  --blog-text-muted: #8e8d86;
+  --blog-border: #2c2c34;
+  --blog-accent: #8aa6cf;
+  --blog-accent-hover: #a8c1e3;
+  --blog-accent-soft: #232b38;
+  --blog-accent-gradient: linear-gradient(135deg, #343741, #252730);
+  --blog-accent-shadow: rgba(0, 0, 0, 0.34);
+  --blog-control-bg: #eceae4;
+  --blog-control-hover: #ffffff;
+  --blog-control-text: #18191d;
+  --blog-control-soft: #292a32;
+  --blog-control-shadow: rgba(0, 0, 0, 0.34);
+  --blog-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+  --blog-shadow-md: 0 12px 30px rgba(0, 0, 0, 0.36);
+  --blog-shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.48);
+  --blog-focus-ring: #8aa6cf;
+
+  /* Bridge Butterfly theme variables in dark mode */
+  --global-bg: var(--blog-bg);
+  --card-bg: var(--blog-surface);
+  --font-color: var(--blog-text);
+  --btn-bg: #323540;
+  --btn-hover-color: #414554;
+  --default-bg-color: #323540;
+  --text-bg-hover: var(--blog-control-soft);
+  --blockquote-bg: var(--blog-surface-2);
+  --blockquote-color: var(--blog-text-secondary);
+  --card-box-shadow: var(--blog-shadow-sm);
+  --card-hover-box-shadow: var(--blog-shadow-md);
+  --scrollbar-color: var(--blog-accent);
+  --search-bg: var(--blog-surface);
+  --hr-border: var(--blog-border);
+}
+
+/* Unified surface radii & borders */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts):not(.nc) {
+  border-radius: var(--blog-radius-lg);
+  border: 1px solid var(--blog-border);
+}
+
+/* Frosted sticky navigation */
+#page-header.nav-fixed > #nav,
+#page-header.not-top-img > #nav {
+  background: rgba(252, 251, 249, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--blog-border);
+}
+
+[data-theme='dark'] #page-header.nav-fixed > #nav,
+[data-theme='dark'] #page-header.not-top-img > #nav {
+  background: rgba(21, 21, 26, 0.88);
+}
+
+/* Accent links & interactive polish */
+#article-container a:not(.btn):not(.film-rating__icon):not(.start-button) {
+  color: var(--blog-accent);
+}
+
+#article-container a:not(.btn):not(.film-rating__icon):not(.start-button):hover {
+  color: var(--blog-accent-hover);
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-title:hover,
+#aside-content .aside-list > .aside-list-item .content > .title:hover {
+  color: var(--blog-accent);
+}
+
+#pagination .page-number.current {
+  background: var(--blog-control-bg);
+  border-color: var(--blog-control-bg);
+  color: var(--blog-control-text);
+}
+
+#card-toc .toc-content .toc-link.active {
+  background: var(--blog-control-soft);
+  color: var(--blog-text);
+  border-left-color: var(--blog-control-bg);
+  font-weight: 600;
+}
+
+[data-theme='dark'] #card-info-btn {
+  color: #f4f3ef;
+}
+
+/* Global accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blog-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
