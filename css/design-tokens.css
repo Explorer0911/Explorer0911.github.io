@@ -1,0 +1,239 @@
+:root {
+  --blog-font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --blog-font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --blog-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --blog-bg: #f3f5f8;
+  --blog-surface: #ffffff;
+  --blog-surface-2: #edf1f7;
+  --blog-text: #182230;
+  --blog-text-secondary: #4b5565;
+  --blog-text-muted: #768396;
+  --blog-border: #dfe4ec;
+  --blog-accent: #2b59c3;
+  --blog-accent-hover: #1f449c;
+  --blog-accent-soft: #eaf0fc;
+  --blog-accent-gradient: linear-gradient(135deg, #2b59c3, #1e3f8f);
+  --blog-accent-shadow: rgba(43, 89, 195, 0.2);
+  --blog-control-bg: #2b59c3;
+  --blog-control-hover: #1f449c;
+  --blog-control-text: #ffffff;
+  --blog-control-soft: #eaf0fc;
+  --blog-control-shadow: rgba(43, 89, 195, 0.18);
+  --blog-radius-sm: 8px;
+  --blog-radius-md: 12px;
+  --blog-radius-lg: 16px;
+  --blog-radius-pill: 999px;
+  --blog-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --blog-shadow-md: 0 8px 22px rgba(15, 23, 42, 0.07);
+  --blog-shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.1);
+  --blog-focus-ring: #2b59c3;
+
+  /* Bridge Butterfly theme variables */
+  --global-bg: var(--blog-bg);
+  --card-bg: var(--blog-surface);
+  --font-color: var(--blog-text);
+  --btn-bg: var(--blog-control-bg);
+  --btn-hover-color: var(--blog-control-hover);
+  --default-bg-color: var(--blog-control-bg);
+  --text-bg-hover: var(--blog-control-soft);
+  --blockquote-bg: var(--blog-accent-soft);
+  --blockquote-color: var(--blog-text-secondary);
+  --card-box-shadow: var(--blog-shadow-sm);
+  --card-hover-box-shadow: var(--blog-shadow-md);
+  --scrollbar-color: var(--blog-accent);
+  --search-bg: var(--blog-surface);
+  --hr-border: var(--blog-border);
+}
+
+[data-theme='dark'] {
+  --blog-bg: #111827;
+  --blog-surface: #1e293b;
+  --blog-surface-2: #263349;
+  --blog-text: #eef2f7;
+  --blog-text-secondary: #b6c2d2;
+  --blog-text-muted: #8695ab;
+  --blog-border: #314158;
+  --blog-accent: #6ea0ff;
+  --blog-accent-hover: #92b8ff;
+  --blog-accent-soft: rgba(110, 160, 255, 0.14);
+  --blog-accent-gradient: linear-gradient(135deg, #2a4b96, #1c3368);
+  --blog-accent-shadow: rgba(2, 6, 23, 0.36);
+  --blog-control-bg: #3b6fd8;
+  --blog-control-hover: #4e80e4;
+  --blog-control-text: #ffffff;
+  --blog-control-soft: rgba(110, 160, 255, 0.14);
+  --blog-control-shadow: rgba(2, 6, 23, 0.36);
+  --blog-shadow-sm: 0 2px 10px rgba(2, 6, 23, 0.24);
+  --blog-shadow-md: 0 10px 24px rgba(2, 6, 23, 0.34);
+  --blog-shadow-lg: 0 16px 36px rgba(2, 6, 23, 0.44);
+  --blog-focus-ring: #6ea0ff;
+
+  /* Bridge Butterfly theme variables in dark mode */
+  --global-bg: var(--blog-bg);
+  --card-bg: var(--blog-surface);
+  --font-color: var(--blog-text);
+  --btn-bg: var(--blog-control-bg);
+  --btn-hover-color: var(--blog-control-hover);
+  --default-bg-color: var(--blog-control-bg);
+  --text-bg-hover: var(--blog-control-soft);
+  --blockquote-bg: var(--blog-accent-soft);
+  --blockquote-color: var(--blog-text-secondary);
+  --card-box-shadow: var(--blog-shadow-sm);
+  --card-hover-box-shadow: var(--blog-shadow-md);
+  --scrollbar-color: var(--blog-accent);
+  --search-bg: var(--blog-surface);
+  --hr-border: var(--blog-border);
+}
+
+/* Unified typography hierarchy: serif headings + clean sans UI + mono code */
+body {
+  font-family: var(--blog-font-sans);
+}
+
+#site-title,
+#post-info .post-title,
+.home-feed-head__title,
+#recent-posts > .recent-post-item > .recent-post-info > .article-title,
+#article-container h1,
+#article-container h2,
+#article-container h3,
+.watching-hero__title,
+.watch-entry__headline-title {
+  font-family: var(--blog-font-serif);
+  letter-spacing: -0.01em;
+}
+
+code,
+pre,
+kbd,
+samp,
+#article-container .highlight table {
+  font-family: var(--blog-font-mono);
+}
+
+/* Unified surface radii, crisp borders & subtle elevation */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts):not(.nc) {
+  border-radius: var(--blog-radius-lg);
+  border: 1px solid var(--blog-border);
+  box-shadow: var(--blog-shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#recent-posts > .recent-post-item:hover {
+  border-color: color-mix(in srgb, var(--blog-accent) 34%, var(--blog-border));
+  box-shadow: var(--blog-shadow-md);
+}
+
+/* Frosted sticky navigation */
+#page-header.nav-fixed > #nav,
+#page-header.not-top-img > #nav {
+  background: rgba(243, 245, 248, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--blog-border);
+}
+
+[data-theme='dark'] #page-header.nav-fixed > #nav,
+[data-theme='dark'] #page-header.not-top-img > #nav {
+  background: rgba(17, 24, 39, 0.88);
+}
+
+/* Minimalist footer aligned with canvas */
+#footer {
+  background: var(--blog-surface) !important;
+  border-top: 1px solid var(--blog-border);
+  color: var(--blog-text-secondary);
+}
+
+#footer::before {
+  background: transparent !important;
+}
+
+#footer-wrap,
+#footer-wrap a {
+  color: var(--blog-text-secondary);
+}
+
+#footer-wrap a:hover {
+  color: var(--blog-accent);
+}
+
+/* Reading rhythm: accent blockquotes & crisp inline code */
+#article-container blockquote {
+  border-left: 3px solid var(--blog-accent);
+  border-radius: 0 var(--blog-radius-sm) var(--blog-radius-sm) 0;
+  background: var(--blog-accent-soft);
+  color: var(--blog-text-secondary);
+  padding: 12px 16px;
+}
+
+#article-container :not(pre) > code {
+  background: var(--blog-surface-2);
+  color: var(--blog-accent-hover);
+  border: 1px solid var(--blog-border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+[data-theme='dark'] #article-container :not(pre) > code {
+  color: var(--blog-accent);
+}
+
+/* Accent links & interactive polish */
+#article-container a:not(.btn):not(.film-rating__icon):not(.start-button) {
+  color: var(--blog-accent);
+}
+
+#article-container a:not(.btn):not(.film-rating__icon):not(.start-button):hover {
+  color: var(--blog-accent-hover);
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-title:hover,
+#aside-content .aside-list > .aside-list-item .content > .title:hover {
+  color: var(--blog-accent);
+}
+
+#pagination .page-number.current {
+  background: var(--blog-control-bg);
+  border-color: var(--blog-control-bg);
+  color: var(--blog-control-text);
+}
+
+#card-toc .toc-content .toc-link.active {
+  background: var(--blog-control-soft);
+  color: var(--blog-accent);
+  border-left-color: var(--blog-accent);
+  font-weight: 600;
+}
+
+[data-theme='dark'] #card-info-btn {
+  color: #ffffff;
+}
+
+/* Global accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blog-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
